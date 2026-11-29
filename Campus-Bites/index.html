@@ -4,19 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Campus Bites | KIET Deemed to be University</title>
-  <!-- Linking our external CSS and JavaScript files -->
   <link rel="stylesheet" href="style.css" />
   <script src="script.js" defer></script>
 </head>
 <body>
 
-  <!-- ================= HEADER SECTION ================= -->
+  <!-- Header -->
   <header class="header">
     <div class="container header-content">
       <div class="brand">
-        <h1 class="brand-name">Campus Bites</h1>
-        <p class="brand-college">KIET Deemed to be University</p>
-        <p class="brand-tagline">Your Campus. Your Food. Your Choice.</p>
+        <img src="images/kiet-logo.webp" alt="KIET Deemed to be University Logo" class="college-logo" />
+        <div class="brand-text">
+          <h1 class="brand-name">Campus Bites</h1>
+          <p class="brand-tagline">Your Campus. Your Food. Your Choice.</p>
+          <p class="brand-college">KIET Deemed to be University</p>
+        </div>
       </div>
 
       <nav class="navbar">
@@ -25,48 +27,46 @@
           <li><a href="#menu">Menu</a></li>
           <li><a href="#cart">Cart</a></li>
         </ul>
-        <a href="#cart" class="cart-btn">
-          &#128722; Cart (<span id="header-cart-count">0</span>)
-        </a>
+        <a href="#cart" class="cart-btn">Cart (<span id="header-cart-count">0</span>)</a>
       </nav>
     </div>
   </header>
 
-  <!-- ================= HERO SECTION ================= -->
+  <!-- Hero Section -->
   <section id="home" class="hero">
     <div class="container hero-content">
       <div class="hero-text">
-        <p class="hero-college">Student Canteen &bull; KIET Deemed to be University</p>
+        <p class="hero-subtitle">KIET Deemed to be University &ndash; College Canteen</p>
         <h2>Good Food, Good Mood!</h2>
         <p>
-          Welcome to Campus Bites at KIET Deemed to be University &mdash; your
-          college canteen destination for fresh, tasty, and pocket-friendly
-          snacks and beverages between lectures.
+          Fresh, hygienic, and affordable snacks, meals, and beverages for
+          students at KIET Deemed to be University. Pick your items below and
+          calculate your bill right away.
         </p>
         <a href="#menu" class="hero-btn">Explore Menu</a>
       </div>
 
       <div class="hero-image-box">
-        <img src="images/hero-food.jpg" alt="Fresh college canteen meal plate" class="hero-img" />
+        <img src="images/hero-food.jpg" alt="Canteen food platter" class="hero-img" />
       </div>
     </div>
   </section>
 
-  <!-- ================= FOOD MENU SECTION ================= -->
+  <!-- Main Content -->
   <main>
+    <!-- Food Menu Section -->
     <section id="menu" class="menu-section">
       <div class="container">
         <div class="section-heading">
           <h2>Our Canteen Menu</h2>
-          <p>Select your favorite food items and add them to your cart.</p>
+          <p>Select your favorite snacks and drinks to add them to your cart.</p>
         </div>
 
-        <!-- Food cards will be added here dynamically using JavaScript -->
         <div id="menu-grid" class="menu-grid"></div>
       </div>
     </section>
 
-    <!-- ================= SHOPPING CART SECTION ================= -->
+    <!-- Shopping Cart Section -->
     <section id="cart" class="cart-section">
       <div class="container">
         <div class="cart-box">
@@ -75,47 +75,52 @@
             <span id="cart-item-badge" class="cart-badge">0 Items</span>
           </div>
 
-          <!-- Empty cart message -->
           <p id="empty-cart-message" class="empty-cart-message">
             Your cart is empty. Explore our menu!
           </p>
 
-          <!-- Selected food items will appear inside this container -->
-          <div id="cart-items" class="cart-items"></div>
+          <div id="cart-table-wrapper" class="table-wrapper">
+            <table class="cart-table">
+              <thead>
+                <tr>
+                  <th>Food Item</th>
+                  <th>Price</th>
+                  <th>Qty</th>
+                  <th>Subtotal</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="cart-items"></tbody>
+            </table>
+          </div>
 
-          <!-- Total bill and Cart action buttons -->
           <div class="cart-footer">
             <div class="total-bill">
               <span>Total Bill Amount:</span>
               <span id="total-amount" class="total-amount">&#8377;0</span>
             </div>
+
             <div class="cart-actions">
-              <button id="clear-cart-btn" class="clear-cart-btn" type="button">
-                Clear Cart
-              </button>
-              <button id="order-now-btn" class="order-now-btn" type="button">
-                Order Now
-              </button>
+              <button id="clear-cart-btn" class="clear-cart-btn" type="button">Clear Cart</button>
+              <button id="order-now-btn" class="order-now-btn" type="button">Order Now</button>
             </div>
           </div>
 
-          <!-- Order confirmation or empty cart warning message -->
           <p id="order-message" class="order-message" aria-live="polite"></p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ================= FOOTER SECTION ================= -->
+  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-content">
       <h3 class="footer-title">Campus Bites</h3>
-      <p class="footer-desc">
-        Simple digital menu and billing calculator for hungry students.
-      </p>
+      <p class="footer-desc">College canteen digital menu and bill calculator for students.</p>
       <p class="footer-label">College Canteen &ndash; KIET Deemed to be University</p>
       <p class="footer-copy">&copy; 2026 Campus Bites, KIET Deemed to be University. All Rights Reserved.</p>
     </div>
   </footer>
+
 </body>
 </html>
