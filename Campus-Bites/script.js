@@ -1,6 +1,4 @@
-// Campus Bites - College Canteen Script
-
-// Menu items data
+// Food Menu Array
 const menuItems = [
   { id: 1, name: "Veg Sandwich", price: 40, image: "images/veg-sandwich.jpg" },
   { id: 2, name: "Samosa", price: 15, image: "images/samosa.jpg" },
@@ -10,130 +8,63 @@ const menuItems = [
   { id: 6, name: "Veg Pizza", price: 80, image: "images/veg-pizza.jpg" }
 ];
 
-// Array to store items added by the student
 let cart = [];
 
-// DOM elements
-const menuGrid = document.getElementById("menu-grid");
-const cartTableWrapper = document.getElementById("cart-table-wrapper");
-const cartItemsContainer = document.getElementById("cart-items");
-const emptyCartMessage = document.getElementById("empty-cart-message");
-const totalAmountElement = document.getElementById("total-amount");
-const headerCartCount = document.getElementById("header-cart-count");
-const cartItemBadge = document.getElementById("cart-item-badge");
-const clearCartBtn = document.getElementById("clear-cart-btn");
-const orderNowBtn = document.getElementById("order-now-btn");
-const orderMessageElement = document.getElementById("order-message");
-
-// Render all 6 menu cards on the page
+// Show all 6 food cards in the menu
 function displayMenu() {
+  let menuGrid = document.getElementById("menu-grid");
   menuGrid.innerHTML = "";
 
   for (let i = 0; i < menuItems.length; i++) {
-    const item = menuItems[i];
-
-    const card = document.createElement("div");
-    card.className = "food-card";
-
-    const img = document.createElement("img");
-    img.src = item.image;
-    img.alt = item.name;
-    img.className = "food-img";
-
-    const infoDiv = document.createElement("div");
-    infoDiv.className = "food-info";
-
-    const title = document.createElement("h3");
-    title.className = "food-name";
-    title.textContent = item.name;
-
-    const bottomDiv = document.createElement("div");
-    bottomDiv.className = "food-bottom";
-
-    const price = document.createElement("span");
-    price.className = "food-price";
-    price.textContent = "\u20B9" + item.price;
-
-    const addButton = document.createElement("button");
-    addButton.className = "add-btn";
-    addButton.type = "button";
-    addButton.textContent = "Add to Cart";
-
-    addButton.addEventListener("click", function () {
-      addToCart(item.id);
-    });
-
-    bottomDiv.appendChild(price);
-    bottomDiv.appendChild(addButton);
-
-    infoDiv.appendChild(title);
-    infoDiv.appendChild(bottomDiv);
-
-    card.appendChild(img);
-    card.appendChild(infoDiv);
-
-    menuGrid.appendChild(card);
+    let item = menuItems[i];
+    menuGrid.innerHTML += `
+      <div class="food-card">
+        <img src="${item.image}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p class="price">&#8377;${item.price}</p>
+        <button class="btn" onclick="addToCart(${item.id})">Add to Cart</button>
+      </div>
+    `;
   }
 }
 
-// Add selected item to cart (or increase quantity if already present)
-function addToCart(foodId) {
-  let selectedFood = null;
-  for (let i = 0; i < menuItems.length; i++) {
-    if (menuItems[i].id === foodId) {
-      selectedFood = menuItems[i];
-      break;
-    }
-  }
-
-  if (!selectedFood) {
-    return;
-  }
-
-  let existingItem = null;
+// Add food item to cart (increase quantity if already added)
+function addToCart(id) {
   for (let i = 0; i < cart.length; i++) {
-    if (cart[i].id === foodId) {
-      existingItem = cart[i];
-      break;
+    if (cart[i].id === id) {
+      cart[i].quantity++;
+      updateCart();
+      return;
     }
   }
 
-  if (existingItem) {
-    existingItem.quantity += 1;
-  } else {
-    cart.push({
-      id: selectedFood.id,
-      name: selectedFood.name,
-      price: selectedFood.price,
-      quantity: 1
-    });
+  for (let i = 0; i < menuItems.length; i++) {
+    if (menuItems[i].id === id) {
+      cart.push({
+        id: menuItems[i].id,
+        name: menuItems[i].name,
+        price: menuItems[i].price,
+        quantity: 1
+      });
+      break;
+    }
   }
-
   updateCart();
 }
 
-// Remove an item completely from cart
-function removeFromCart(foodId) {
-  const updatedCart = [];
-
+// Remove one item from cart
+function removeFromCart(id) {
   for (let i = 0; i < cart.length; i++) {
-    if (cart[i].id !== foodId) {
-      updatedCart.push(cart[i]);
+    if (cart[i].id === id) {
+      cart.splice(i, 1);
+      break;
     }
   }
-
-  cart = updatedCart;
   updateCart();
 }
 
 // Remove all items from cart
 function clearCart() {
-  hideOrderMessage();
-
-  if (cart.length === 0) {
-    return;
-  }
-
   cart = [];
   updateCart();
 }
@@ -141,112 +72,75 @@ function clearCart() {
 // Calculate total bill amount
 function calculateTotal() {
   let total = 0;
-
   for (let i = 0; i < cart.length; i++) {
     total += cart[i].price * cart[i].quantity;
   }
-
   return total;
 }
 
-// Hide order confirmation or warning message
-function hideOrderMessage() {
-  orderMessageElement.textContent = "";
-  orderMessageElement.className = "order-message";
-}
+// Update cart table, item count, and total bill
+function updateCart() {
+  let cartItems = document.getElementById("cart-items");
+  let emptyMsg = document.getElementById("empty-msg");
+  let tableBox = document.getElementById("table-box");
+  let totalAmount = document.getElementById("total-amount");
+  let cartCount = document.getElementById("cart-count");
+  let orderMsg = document.getElementById("order-msg");
 
-// Place order: clear the cart and display confirmation
-function placeOrder() {
+  cartItems.innerHTML = "";
+  orderMsg.textContent = "";
+  orderMsg.className = "order-msg";
+
+  let totalQty = 0;
+  for (let i = 0; i < cart.length; i++) {
+    totalQty += cart[i].quantity;
+  }
+  cartCount.textContent = totalQty;
+
   if (cart.length === 0) {
-    orderMessageElement.textContent = "Your cart is empty. Please add items before placing an order.";
-    orderMessageElement.className = "order-message warning";
+    emptyMsg.style.display = "block";
+    tableBox.style.display = "none";
+    totalAmount.textContent = "\u20B90";
     return;
   }
 
-  // Clear all items from the cart once the order is placed
+  emptyMsg.style.display = "none";
+  tableBox.style.display = "block";
+
+  for (let i = 0; i < cart.length; i++) {
+    let item = cart[i];
+    let subtotal = item.price * item.quantity;
+    cartItems.innerHTML += `
+      <tr>
+        <td>${item.name}</td>
+        <td>&#8377;${item.price}</td>
+        <td>${item.quantity}</td>
+        <td>&#8377;${subtotal}</td>
+        <td><button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button></td>
+      </tr>
+    `;
+  }
+
+  totalAmount.textContent = "\u20B9" + calculateTotal();
+}
+
+// Place order and clear the cart
+function placeOrder() {
+  let orderMsg = document.getElementById("order-msg");
+
+  if (cart.length === 0) {
+    orderMsg.textContent = "Your cart is empty. Please add items before placing an order.";
+    orderMsg.className = "order-msg warning";
+    return;
+  }
+
   cart = [];
   updateCart();
 
-  // Show confirmation message after clearing the cart
-  orderMessageElement.textContent = "Order Placed Successfully!";
-  orderMessageElement.className = "order-message success";
+  orderMsg.textContent = "Order Placed Successfully!";
+  orderMsg.className = "order-msg success";
 }
 
-// Refresh the cart table, item counts, and total bill
-function updateCart() {
-  cartItemsContainer.innerHTML = "";
-  hideOrderMessage();
-
-  let totalQuantity = 0;
-  for (let i = 0; i < cart.length; i++) {
-    totalQuantity += cart[i].quantity;
-  }
-
-  headerCartCount.textContent = totalQuantity;
-  if (totalQuantity === 1) {
-    cartItemBadge.textContent = "1 Item";
-  } else {
-    cartItemBadge.textContent = totalQuantity + " Items";
-  }
-
-  if (cart.length === 0) {
-    emptyCartMessage.style.display = "block";
-    cartTableWrapper.style.display = "none";
-    totalAmountElement.textContent = "\u20B90";
-    return;
-  }
-
-  emptyCartMessage.style.display = "none";
-  cartTableWrapper.style.display = "block";
-
-  for (let i = 0; i < cart.length; i++) {
-    const cartItem = cart[i];
-    const subtotal = cartItem.price * cartItem.quantity;
-
-    const row = document.createElement("tr");
-
-    const nameCell = document.createElement("td");
-    nameCell.textContent = cartItem.name;
-
-    const priceCell = document.createElement("td");
-    priceCell.textContent = "\u20B9" + cartItem.price;
-
-    const qtyCell = document.createElement("td");
-    qtyCell.textContent = cartItem.quantity;
-
-    const subtotalCell = document.createElement("td");
-    subtotalCell.textContent = "\u20B9" + subtotal;
-
-    const actionCell = document.createElement("td");
-    const removeBtn = document.createElement("button");
-    removeBtn.className = "remove-btn";
-    removeBtn.type = "button";
-    removeBtn.textContent = "Remove";
-
-    removeBtn.addEventListener("click", function () {
-      removeFromCart(cartItem.id);
-    });
-
-    actionCell.appendChild(removeBtn);
-
-    row.appendChild(nameCell);
-    row.appendChild(priceCell);
-    row.appendChild(qtyCell);
-    row.appendChild(subtotalCell);
-    row.appendChild(actionCell);
-
-    cartItemsContainer.appendChild(row);
-  }
-
-  const totalBill = calculateTotal();
-  totalAmountElement.textContent = "\u20B9" + totalBill;
-}
-
-// Button listeners and initial load
-clearCartBtn.addEventListener("click", clearCart);
-orderNowBtn.addEventListener("click", placeOrder);
-
-document.addEventListener("DOMContentLoaded", function () {
-  displayMenu();
-  updateCart();
-});
+// Run when page loads
+displayMenu();
+updateCart();
