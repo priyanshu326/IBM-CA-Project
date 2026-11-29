@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Campus Bites | College Canteen</title>
-  <!-- Linking our external CSS file -->
-  <link rel="stylesheet" href="css/style.css" />
+  <title>Campus Bites | KIET Deemed to be University</title>
+  <!-- Linking our external CSS and JavaScript files -->
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -14,6 +15,7 @@
     <div class="container header-content">
       <div class="brand">
         <h1 class="brand-name">Campus Bites</h1>
+        <p class="brand-college">KIET Deemed to be University</p>
         <p class="brand-tagline">Your Campus. Your Food. Your Choice.</p>
       </div>
 
@@ -34,10 +36,12 @@
   <section id="home" class="hero">
     <div class="container hero-content">
       <div class="hero-text">
+        <p class="hero-college">Student Canteen &bull; KIET Deemed to be University</p>
         <h2>Good Food, Good Mood!</h2>
         <p>
-          Welcome to Campus Bites, your college canteen destination for fresh,
-          tasty, and pocket-friendly snacks and beverages between classes.
+          Welcome to Campus Bites at KIET Deemed to be University &mdash; your
+          college canteen destination for fresh, tasty, and pocket-friendly
+          snacks and beverages between lectures.
         </p>
         <a href="#menu" class="hero-btn">Explore Menu</a>
       </div>
@@ -79,16 +83,24 @@
           <!-- Selected food items will appear inside this container -->
           <div id="cart-items" class="cart-items"></div>
 
-          <!-- Total bill and Clear Cart button -->
+          <!-- Total bill and Cart action buttons -->
           <div class="cart-footer">
             <div class="total-bill">
               <span>Total Bill Amount:</span>
               <span id="total-amount" class="total-amount">&#8377;0</span>
             </div>
-            <button id="clear-cart-btn" class="clear-cart-btn" type="button">
-              Clear Cart
-            </button>
+            <div class="cart-actions">
+              <button id="clear-cart-btn" class="clear-cart-btn" type="button">
+                Clear Cart
+              </button>
+              <button id="order-now-btn" class="order-now-btn" type="button">
+                Order Now
+              </button>
+            </div>
           </div>
+
+          <!-- Order confirmation or empty cart warning message -->
+          <p id="order-message" class="order-message" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -101,12 +113,9 @@
       <p class="footer-desc">
         Simple digital menu and billing calculator for hungry students.
       </p>
-      <p class="footer-label">College Canteen</p>
-      <p class="footer-copy">&copy; 2026 Campus Bites. All Rights Reserved.</p>
+      <p class="footer-label">College Canteen &ndash; KIET Deemed to be University</p>
+      <p class="footer-copy">&copy; 2026 Campus Bites, KIET Deemed to be University. All Rights Reserved.</p>
     </div>
   </footer>
-
-  <!-- Linking our external JavaScript file -->
-  <script src="js/script.js"></script>
 </body>
 </html>

@@ -49,8 +49,15 @@ body {
   letter-spacing: 0.5px;
 }
 
+.brand-college {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f4a261;
+  margin-top: 2px;
+}
+
 .brand-tagline {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: #d8f3dc;
 }
 
@@ -110,6 +117,17 @@ body {
 
 .hero-text {
   flex: 1;
+}
+
+.hero-college {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2d6a4f;
+  background-color: #e9f5ee;
+  padding: 4px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
 }
 
 .hero-text h2 {
@@ -389,6 +407,13 @@ body {
   color: #1b4332;
 }
 
+.cart-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .clear-cart-btn {
   background-color: #e67e22;
   color: #ffffff;
@@ -403,6 +428,47 @@ body {
 
 .clear-cart-btn:hover {
   background-color: #d35400;
+}
+
+.order-now-btn {
+  background-color: #2d6a4f;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.order-now-btn:hover {
+  background-color: #1b4332;
+}
+
+/* Order Confirmation & Empty Cart Warning Message */
+.order-message {
+  display: none;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.order-message.success {
+  display: block;
+  background-color: #e9f5ee;
+  color: #1b4332;
+  border: 1px solid #2d6a4f;
+}
+
+.order-message.warning {
+  display: block;
+  background-color: #fff4e5;
+  color: #a04000;
+  border: 1px solid #e67e22;
 }
 
 /* ================= FOOTER SECTION ================= */
@@ -516,7 +582,13 @@ body {
     justify-content: space-between;
   }
 
-  .clear-cart-btn {
+  .cart-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .clear-cart-btn,
+  .order-now-btn {
     width: 100%;
     padding: 12px;
   }

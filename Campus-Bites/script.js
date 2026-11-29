@@ -53,6 +53,8 @@ const totalAmountElement = document.getElementById("total-amount");
 const headerCartCount = document.getElementById("header-cart-count");
 const cartItemBadge = document.getElementById("cart-item-badge");
 const clearCartBtn = document.getElementById("clear-cart-btn");
+const orderNowBtn = document.getElementById("order-now-btn");
+const orderMessageElement = document.getElementById("order-message");
 
 // ==========================================================================
 // Function to display all food items in the menu section
@@ -176,6 +178,8 @@ function removeFromCart(foodId) {
 // 3. clearCart(): Removes all items from the cart
 // ==========================================================================
 function clearCart() {
+  hideOrderMessage();
+
   // Prevent unnecessary work or errors when cart is already empty
   if (cart.length === 0) {
     return;
@@ -183,6 +187,28 @@ function clearCart() {
 
   cart = [];
   updateCart();
+}
+
+// ==========================================================================
+// Helper function to clear any displayed order notification message
+// ==========================================================================
+function hideOrderMessage() {
+  orderMessageElement.textContent = "";
+  orderMessageElement.className = "order-message";
+}
+
+// ==========================================================================
+// placeOrder(): Handles the Order Now button click in the cart section
+// ==========================================================================
+function placeOrder() {
+  if (cart.length === 0) {
+    orderMessageElement.textContent = "Your cart is empty. Please add items before placing an order.";
+    orderMessageElement.className = "order-message warning";
+    return;
+  }
+
+  orderMessageElement.textContent = "Order Placed Successfully!";
+  orderMessageElement.className = "order-message success";
 }
 
 // ==========================================================================
@@ -202,8 +228,9 @@ function calculateTotal() {
 // 5. updateCart(): Refreshes the cart display, item count, and total bill
 // ==========================================================================
 function updateCart() {
-  // Clear previous cart HTML
+  // Clear previous cart HTML and any outdated order message
   cartItemsContainer.innerHTML = "";
+  hideOrderMessage();
 
   // Calculate total number of items across all quantities
   let totalQuantity = 0;
@@ -286,9 +313,10 @@ function updateCart() {
 }
 
 // ==========================================================================
-// Event Listener for Clear Cart button and Initial Page Setup
+// Event Listeners for Cart Buttons and Initial Page Setup
 // ==========================================================================
 clearCartBtn.addEventListener("click", clearCart);
+orderNowBtn.addEventListener("click", placeOrder);
 
 // Run menu and cart setup once the page finishes loading
 document.addEventListener("DOMContentLoaded", function () {
