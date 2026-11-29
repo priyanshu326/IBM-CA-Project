@@ -17,6 +17,7 @@ Campus-Bites/
 ├── README.md
 └── images/
     ├── hero-food.jpg
+    ├── kiet-logo.webp
     ├── veg-sandwich.jpg
     ├── samosa.jpg
     ├── masala-maggi.jpg
@@ -50,7 +51,7 @@ Campus-Bites/
    - Shows *"Your cart is empty. Explore our menu!"* when empty.
    - **Clear Cart** button removes all items and resets the total bill to ₹0.
 6. **Order Now Demonstration:**
-   - Clicking **Order Now** with items in the cart displays *"Order Placed Successfully!"* without clearing the cart or generating fake order IDs.
+   - Clicking **Order Now** with items in the cart clears the cart, resets the total to ₹0, and displays *"Order Placed Successfully!"* without generating fake order IDs.
    - Clicking **Order Now** when the cart is empty displays *"Your cart is empty. Please add items before placing an order."*
 7. **Responsive Layout:**
    - Adapts cleanly across desktop (3-column grid), tablet (2-column grid), and mobile (1-column layout with full-width tap buttons) using CSS media queries.
@@ -75,6 +76,7 @@ Campus-Bites/
 
 ## Image Sources
 
+- KIET Logo: [KIET Official Website Logo](https://www.kiet.edu/assets/images/logo/KIET-Logo.webp)
 - Hero Food: [Unsplash Photo](https://images.unsplash.com/photo-1567337710282-00832b415979?auto=format&fit=crop&w=1000&q=80)
 - Veg Sandwich: [Unsplash Photo](https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80)
 - Samosa: [Wikimedia Commons – A Samosa](https://commons.wikimedia.org/wiki/Special:FilePath/A_Samosa.jpg?width=800)
