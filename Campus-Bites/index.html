@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Bites | College Canteen</title>
+  <!-- Linking our external CSS file -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER SECTION ================= -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="brand">
+        <h1 class="brand-name">Campus Bites</h1>
+        <p class="brand-tagline">Your Campus. Your Food. Your Choice.</p>
+      </div>
+
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#cart">Cart</a></li>
+        </ul>
+        <a href="#cart" class="cart-btn">
+          &#128722; Cart (<span id="header-cart-count">0</span>)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h2>Good Food, Good Mood!</h2>
+        <p>
+          Welcome to Campus Bites, your college canteen destination for fresh,
+          tasty, and pocket-friendly snacks and beverages between classes.
+        </p>
+        <a href="#menu" class="hero-btn">Explore Menu</a>
+      </div>
+
+      <div class="hero-image-box">
+        <img src="images/hero-food.jpg" alt="Fresh college canteen meal plate" class="hero-img" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOD MENU SECTION ================= -->
+  <main>
+    <section id="menu" class="menu-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Our Canteen Menu</h2>
+          <p>Select your favorite food items and add them to your cart.</p>
+        </div>
+
+        <!-- Food cards will be added here dynamically using JavaScript -->
+        <div id="menu-grid" class="menu-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= SHOPPING CART SECTION ================= -->
+    <section id="cart" class="cart-section">
+      <div class="container">
+        <div class="cart-box">
+          <div class="cart-header-row">
+            <h2>Shopping Cart</h2>
+            <span id="cart-item-badge" class="cart-badge">0 Items</span>
+          </div>
+
+          <!-- Empty cart message -->
+          <p id="empty-cart-message" class="empty-cart-message">
+            Your cart is empty. Explore our menu!
+          </p>
+
+          <!-- Selected food items will appear inside this container -->
+          <div id="cart-items" class="cart-items"></div>
+
+          <!-- Total bill and Clear Cart button -->
+          <div class="cart-footer">
+            <div class="total-bill">
+              <span>Total Bill Amount:</span>
+              <span id="total-amount" class="total-amount">&#8377;0</span>
+            </div>
+            <button id="clear-cart-btn" class="clear-cart-btn" type="button">
+              Clear Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER SECTION ================= -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <h3 class="footer-title">Campus Bites</h3>
+      <p class="footer-desc">
+        Simple digital menu and billing calculator for hungry students.
+      </p>
+      <p class="footer-label">College Canteen</p>
+      <p class="footer-copy">&copy; 2026 Campus Bites. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Linking our external JavaScript file -->
+  <script src="js/script.js"></script>
+</body>
+</html>
